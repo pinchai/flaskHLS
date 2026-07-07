@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HLS Player</title>
+</head>
+<body>
+
+<h1>HLS Video Player</h1>
+
+<video
+    id="video"
+    width="200"
+    height="500"
+    controls
+></video>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+<script>
+    const video = document.getElementById("video");
+    const videoSrc = "{{ hls_url }}";
+
+    if (Hls.isSupported()) {
+        const hls = new Hls();
+        hls.loadSource(videoSrc);
+        hls.attachMedia(video);
+    }
+    else if (
+        video.canPlayType(
+            "application/vnd.apple.mpegurl"
+        )
+    ) {
+        video.src = videoSrc;
+    }
+</script>
+
+</body>
+</html>

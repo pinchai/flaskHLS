@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MP4 to HLS</title>
+</head>
+<body>
+
+<h1>Upload MP4 Video</h1>
+
+<form
+    action="/upload"
+    method="POST"
+    enctype="multipart/form-data"
+>
+    <input
+        type="file"
+        name="video"
+        accept="video/mp4"
+        required
+    >
+
+    <button type="submit">
+        Upload and Convert
+    </button>
+</form>
+
+</body>
+</html>
